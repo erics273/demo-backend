@@ -8,6 +8,7 @@ import java.time.LocalDateTime;
 @Table(name = "candidates")
 public class Candidate {
     private LocalDateTime registeredAt;
+    private boolean visible;
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -67,5 +68,11 @@ public class Candidate {
     }
     public void setRegisteredAt(LocalDateTime registeredAt) {
         this.registeredAt = registeredAt;
+    }
+    public boolean isVisible() {
+        return visible;
+    }
+    public void setVisible(boolean visible) {
+        this.visible = visible;
     }
 }
