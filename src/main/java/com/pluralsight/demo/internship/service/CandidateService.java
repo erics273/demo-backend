@@ -47,4 +47,11 @@ public class CandidateService {
                 .filter(c -> c.getFieldOfStudy().equalsIgnoreCase(fieldOfStudy))
                 .collect(Collectors.toList());
     }
+
+    // Internship example for reference:
+    public List<Candidate> searchByName(String name) {
+        return candidateRepository.findAll().stream()
+                .filter(c -> c.getName().toLowerCase().contains(name.toLowerCase()))
+                .collect(Collectors.toList());
+    }
 }
